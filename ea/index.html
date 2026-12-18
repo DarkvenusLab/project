@@ -676,6 +676,133 @@
       transform: translateY(-2px);
       box-shadow: 0 6px 18px rgba(71, 85, 105, 0.4);
     }
+    /* 下段フル幅：公式稼働ブローカーボタン */
+    .side-broker-action {
+      width: 100%;
+      margin-top: 8px;
+    }
+    .btn-broker-full {
+      width: 100%;
+      box-sizing: border-box;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      white-space: normal;
+      padding: 11px 14px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.16), rgba(217, 119, 6, 0.24));
+      border: 1px solid rgba(251, 191, 36, 0.55);
+      color: #FEF3C7;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+    .btn-broker-full:hover {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.28), rgba(217, 119, 6, 0.36));
+      border-color: #FBBF24;
+      color: #FFF;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(245, 158, 11, 0.32);
+    }
+    .btn-broker-full.is-partner {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.22), rgba(180, 83, 9, 0.32));
+      border-color: rgba(251, 191, 36, 0.75);
+    }
+    .btn-broker-full.btn-broker-info {
+      background: rgba(30, 41, 59, 0.7);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      color: #CBD5E1;
+      cursor: default;
+      box-shadow: none;
+    }
+    .btn-broker-full.btn-broker-info:hover {
+      transform: none;
+      box-shadow: none;
+    }
+    .broker-btn-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      flex-wrap: wrap;
+    }
+    .broker-btn-left i {
+      color: #FBBF24;
+      font-size: 0.92rem;
+    }
+    .btn-broker-info .broker-btn-left i {
+      color: #94A3B8;
+    }
+    .broker-btn-label strong {
+      color: #FDE68A;
+      font-weight: 900;
+    }
+    .btn-broker-info .broker-btn-label strong {
+      color: #E2E8F0;
+    }
+    .broker-btn-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: #FCD34D;
+    }
+    .btn-broker-info .broker-btn-right {
+      color: #94A3B8;
+    }
+    .broker-pr-pill {
+      display: inline-block;
+      font-size: 0.65rem;
+      font-weight: 900;
+      line-height: 1;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: rgba(251, 191, 36, 0.25);
+      border: 1px solid rgba(251, 191, 36, 0.65);
+      color: #FDE68A;
+      letter-spacing: 0.04em;
+    }
+    .broker-pr-pill-sm {
+      display: inline-block;
+      font-size: 0.62rem;
+      font-weight: 800;
+      line-height: 1;
+      padding: 1px 4px;
+      border-radius: 3px;
+      background: rgba(251, 191, 36, 0.2);
+      border: 1px solid rgba(251, 191, 36, 0.5);
+      color: #FCD34D;
+      vertical-align: middle;
+    }
+    .broker-btn-note {
+      margin-top: 4px;
+      font-size: 0.7rem;
+      color: #94A3B8;
+      text-align: right;
+    }
+    .broker-inline-link {
+      color: #FCD34D;
+      text-decoration: none;
+      font-weight: 700;
+      border-bottom: 1px dashed rgba(251, 191, 36, 0.45);
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+    .broker-inline-link:hover {
+      color: #FEF3C7;
+      border-bottom-color: #FEF3C7;
+    }
+    @media (max-width: 600px) {
+      .btn-broker-full {
+        padding: 10px 12px;
+        gap: 6px;
+      }
+      .broker-btn-right {
+        margin-left: auto;
+      }
+    }
 
     /* レスポンシブ対応 (画面幅が狭い場合) */
     @media (max-width: 900px) {
@@ -1737,6 +1864,8 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <!-- Chart.js for radar charts (optional if implemented in cards) -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Broker Master -->
+  <script src="../js/brokers.js"></script>
   <!-- Main Script -->
   <script src="../js/ranking.js"></script>
 </body>

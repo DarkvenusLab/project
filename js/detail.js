@@ -363,6 +363,15 @@ function renderDetailPage() {
     forwardLink.style.display = 'none';
   }
 
+  // 下段フル幅：公式稼働ブローカーボタン
+  const brokerActionContainer = document.getElementById("detail-broker-action");
+  if (brokerActionContainer && typeof window.BrokerMaster !== 'undefined') {
+    brokerActionContainer.innerHTML = window.BrokerMaster.buildBrokerButtonHtml(ea.broker, {
+      eaName: ea.name || '',
+      placement: 'detail_hero'
+    });
+  }
+
   // 4. 6軸総合評価ブレイクダウン表
   renderBreakdownTable(ea, rankBadge);
 
@@ -664,7 +673,17 @@ function renderSpecsGrid(ea) {
   document.getElementById("spec-total-deposits").textContent = ea.total_deposits || '-';
   document.getElementById("spec-total-withdrawals").textContent = ea.total_withdrawals || '-';
   document.getElementById("spec-recommended-margin").textContent = ea.recommended_margin || '推奨設定なし';
-  document.getElementById("spec-broker").textContent = ea.broker || '公式フォワード口座';
+  const specBrokerEl = document.getElementById("spec-broker");
+  if (specBrokerEl) {
+    if (ea.broker && typeof window.BrokerMaster !== 'undefined') {
+      specBrokerEl.innerHTML = window.BrokerMaster.buildBrokerInlineHtml(ea.broker, {
+        eaName: ea.name || '',
+        placement: 'detail_spec'
+      });
+    } else {
+      specBrokerEl.textContent = ea.broker || '公式フォワード口座';
+    }
+  }
 
   // カードB: トレード勝率・損益比
   document.getElementById("spec-win-rate").textContent = ea.raw_win_rate || '-';

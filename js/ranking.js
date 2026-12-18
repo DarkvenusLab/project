@@ -768,6 +768,9 @@ function renderTopCards(topEAs, sortMode = 'score') {
                 <i class="fa-solid fa-file-waveform"></i> 当サイト詳細
               </a>
             </div>
+
+            <!-- 下段フル幅：公式稼働ブローカーボタン -->
+            ${typeof window.BrokerMaster !== 'undefined' ? window.BrokerMaster.buildBrokerButtonHtml(ea.broker, { eaName: ea.name || '', placement: 'ranking_card' }) : ''}
           </div>
         </div>
       </div>
@@ -806,6 +809,7 @@ function renderTable(tableEAs, sortMode = 'score') {
         <td>
           <div style="font-weight: 800; color: #FFF; font-size: 1.05rem;">${ea.name || 'Unknown'}</div>
           <div style="font-size: 0.8rem; color: #94A3B8;">${ea.currency_pair || 'N/A'}</div>
+          ${ea.broker && typeof window.BrokerMaster !== 'undefined' ? `<div style="font-size: 0.74rem; color: #94A3B8; margin-top: 2px;"><i class="fa-solid fa-building-columns" style="color: #FBBF24;"></i> ${window.BrokerMaster.buildBrokerInlineHtml(ea.broker, { eaName: ea.name || '', placement: 'ranking_table' })}</div>` : ''}
         </td>
         <td>
           <div style="font-weight: 900; color: #38BDF8; font-size: 1.1rem; font-family: 'Outfit', sans-serif;">
@@ -1205,6 +1209,9 @@ function renderBenchmarkCard(bench) {
               <i class="fa-solid fa-server"></i> 稼働環境(VPS)
             </a>
           </div>
+
+          <!-- 下段フル幅：公式稼働ブローカーボタン -->
+          ${typeof window.BrokerMaster !== 'undefined' ? window.BrokerMaster.buildBrokerButtonHtml(bench.broker || 'Axiory', { eaName: 'Dark Venus (ベンチマーク)', placement: 'benchmark_card', subLabel: '管理人リアル運用・同一口座を見る' }) : ''}
         </div>
       </div>
     </div>
