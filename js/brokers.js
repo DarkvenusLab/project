@@ -490,7 +490,6 @@
 
     if (resolved.url) {
       const relAttr = resolved.isPartner ? 'noopener noreferrer nofollow sponsored' : 'noopener noreferrer';
-      const prBadge = resolved.isPartner ? '<span class="broker-pr-pill">PR</span>' : '';
       const noteHtml = resolved.note ? '<div class="broker-btn-note">' + escapeHtml(resolved.note) + '</div>' : '';
 
       return (
@@ -506,7 +505,6 @@
             '<span class="broker-btn-left">' +
               '<i class="fa-solid fa-building-columns"></i>' +
               '<span class="broker-btn-label">稼働ブローカー：<strong>' + escapeHtml(resolved.displayName) + '</strong></span>' +
-              prBadge +
             '</span>' +
             '<span class="broker-btn-right">' +
               '<span>' + escapeHtml(subLabel) + '</span>' +
@@ -546,7 +544,6 @@
 
     if (resolved.url) {
       const relAttr = resolved.isPartner ? 'noopener noreferrer nofollow sponsored' : 'noopener noreferrer';
-      const prBadge = resolved.isPartner ? ' <span class="broker-pr-pill-sm">PR</span>' : '';
       return (
         '<a href="' + escapeHtml(resolved.url) + '" target="_blank" rel="' + relAttr + '"' +
            ' class="broker-inline-link"' +
@@ -556,7 +553,7 @@
            ' data-placement="' + escapeHtml(placement) + '"' +
            ' onclick="window.BrokerMaster && window.BrokerMaster.trackFromEl(this)"' +
            ' title="公式稼働ブローカー：' + escapeHtml(resolved.displayName) + ' 公式サイトへ">' +
-          escapeHtml(resolved.displayName) + prBadge + ' <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:0.7em;"></i>' +
+          escapeHtml(resolved.displayName) + ' <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:0.7em;"></i>' +
         '</a>'
       );
     }
