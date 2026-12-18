@@ -72,8 +72,9 @@
       displayName: 'Vantage Trading',
       aliases: ['vantage'],
       officialUrl: 'https://www.vantagetradings.com/ja/',
-      partnerUrl: '',
-      isPartner: false,
+      // 承認済みIB紹介リンク（affid: 7141726）
+      partnerUrl: 'https://www.vantagetradings.com/open-live-account/?affid=7141726',
+      isPartner: true,
       note: ''
     },
     {
